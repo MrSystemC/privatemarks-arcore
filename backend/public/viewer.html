@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PrivateMarks AR Viewer</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0b0d12">
+</head>
+<body>
+  <main class="wrap viewer-wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">PrivateMarks AR Viewer</p>
+        <h1>Получатель метки</h1>
+        <p class="sub">Введи код или открой ссылку с кодом, включи камеру и посмотри визуальную подсказку поверх изображения. Это web-overlay прототип, не финальный ARCore-якорь.</p>
+      </div>
+      <a class="link-button ghost" href="/">Панель создателя</a>
+    </section>
+
+    
+<section class="install-box">
+  <button id="installPwaBtn" class="ghost hidden">Установить web-приложение</button>
+  <p class="small-note">Проект работает как веб-приложение: браузер, камера, GPS и ссылка получателя. Для второго устройства и камеры через сеть потребуется HTTPS.</p>
+</section>
+
+<section class="card">
+      <h2>1. Код доступа</h2>
+      <label>Код
+        <input id="viewerCode" placeholder="Например QW4F2U" />
+      </label>
+      <div class="row">
+        <button id="viewerResolveBtn">Найти метку</button>
+        <button id="viewerCameraBtn" class="ghost">Открыть камеру</button>
+        <button id="viewerFoundBtn" class="ghost">Метка найдена</button>
+        <button id="viewerStopBtn" class="ghost">Закрыть камеру</button>
+      </div>
+      <div id="viewerDistanceBox" class="distance hidden"></div>
+    </section>
+
+    <section class="card camera-card">
+      <h2>2. Камера получателя</h2>
+      <div class="camera-stage" id="viewerCameraStage">
+        <video id="viewerVideo" playsinline autoplay muted></video>
+        <div id="viewerPlaceholder" class="camera-placeholder">Камера выключена</div>
+        <div id="viewerOverlay" class="ar-overlay hidden">
+          <div id="viewerMarker" class="ar-marker red-dot"></div>
+          <div class="ar-label">
+            <strong id="viewerTitle">Метка</strong>
+            <span id="viewerDescription">Описание</span>
+            <span id="viewerCodeText">Код</span>
+          </div>
+        </div>
+        <div class="reticle"></div>
+      </div>
+      <div id="viewerBox" class="result hidden"></div>
+    </section>
+  <section class="card small-note">
+  <a href="/privacy.html">Политика конфиденциальности</a> · <a href="/terms.html">Условия использования</a>
+</section>
+</main>
+  <script src="/viewer.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>

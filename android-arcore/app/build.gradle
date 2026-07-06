@@ -1,0 +1,22 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.privatemarks.arcore'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.privatemarks.arcore'
+        minSdk 24
+        targetSdk 35
+        versionCode 10
+        versionName '1.0-arcore'
+    }
+}
+
+dependencies {
+    implementation 'com.google.ar:core:1.45.0'
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.0.21'
+}

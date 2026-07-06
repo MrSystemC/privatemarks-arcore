@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">PrivateMarks ARCore</string>
+
+    <!-- Вставь сюда API key из Google Cloud Console после включения ARCore API.
+         Для теста можно оставить пустым, но hosting/resolve Cloud Anchor вернет ERROR_NOT_AUTHORIZED. -->
+    <string name="arcore_api_key">PASTE_ARCORE_API_KEY_HERE</string>
+
+    <!-- Твой уже запущенный HTTPS backend. -->
+    <string name="server_base_url">https://176.123.182.190.sslip.io</string>
+</resources>

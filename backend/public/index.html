@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PrivateMarks AR MVP</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0b0d12">
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">PrivateMarks AR</p>
+        <h1>Web MVP с камерой, точкой размещения и ссылкой получателю</h1>
+        <p class="sub">Создание метки, выбор точки касанием на изображении камеры, получение кода, поиск по коду и отображение приватной метки поверх камеры телефона. Это не финальный ARCore-якорь, а проверка пользовательского сценария: создать метку, передать ссылку или код получателю, открыть камеру и увидеть подсказку.</p>
+      </div>
+      <button id="healthBtn" class="ghost">Проверить сервер</button>
+    </section>
+
+    
+<section class="install-box">
+  <button id="installPwaBtn" class="ghost hidden">Установить web-приложение</button>
+  <p class="small-note">Проект работает как веб-приложение: браузер, камера, GPS и ссылка получателя. Для второго устройства и камеры через сеть потребуется HTTPS.</p>
+</section>
+
+<section class="card">
+      <h2>1. Вход</h2>
+      <div class="grid two">
+        <label>Email
+          <input id="email" value="demo@example.com" autocomplete="email" />
+        </label>
+        <label>Имя
+          <input id="name" value="Demo User" />
+        </label>
+      </div>
+      <button id="loginBtn">Войти</button>
+      <p class="muted">Текущий token: <span id="tokenView">нет</span></p>
+    </section>
+
+    <section class="card">
+      <h2>2. Создать метку</h2>
+      <div class="grid two">
+        <label>Название
+          <input id="title" value="Тестовая AR-метка" />
+        </label>
+        <label>Тип
+          <select id="markerType">
+            <option value="CHEST">Сундучок</option>
+            <option value="RED_DOT">Красная точка</option>
+            <option value="ARROW">Стрелка</option>
+            <option value="TEXT">Текст</option>
+            <option value="SERVICE_POINT">Сервисная точка</option>
+          </select>
+        </label>
+      </div>
+      <label>Описание
+        <textarea id="description">Проверка через web-панель MVP</textarea>
+      </label>
+      <div class="grid two">
+        <label>Широта
+          <input id="latitude" inputmode="decimal" placeholder="55.7558" />
+        </label>
+        <label>Долгота
+          <input id="longitude" inputmode="decimal" placeholder="37.6173" />
+        </label>
+      </div>
+      <div class="grid two">
+        <label>Позиция метки X
+          <input id="screenX" inputmode="decimal" value="0.5" />
+        </label>
+        <label>Позиция метки Y
+          <input id="screenY" inputmode="decimal" value="0.5" />
+        </label>
+      </div>
+      <p class="muted">Для теста точного места открой камеру ниже, коснись нужной точки на изображении, затем создай метку. X и Y сохраняются как доли экрана от 0 до 1.</p>
+      <div class="row">
+        <button id="geoBtn" class="ghost">Взять GPS телефона</button>
+        <button id="centerPinBtn" class="ghost">Поставить в центр</button>
+        <button id="createBtn">Создать метку</button>
+      </div>
+      <div id="shareBox" class="share-box hidden">
+        <h3>Ссылка для получателя</h3>
+        <p class="muted">Эту ссылку можно открыть на этом же телефоне. Для другого устройства нужен адрес телефона в локальной сети или будущий HTTPS-туннель.</p>
+        <label>Локальная ссылка viewer
+          <input id="viewerUrl" readonly />
+        </label>
+        <div class="row">
+          <button id="copyViewerUrlBtn" class="ghost">Скопировать ссылку</button>
+          <button id="openViewerBtn" class="ghost">Открыть viewer</button>
+        </div>
+        <div id="networkBox" class="result hidden"></div>
+      </div>
+      <div id="createdBox" class="result hidden"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. Найти метку по коду</h2>
+      <div class="grid two">
+        <label>Код доступа
+          <input id="shareCode" placeholder="Например QW4F2U" />
+        </label>
+        <label>Отметка успешного поиска
+          <select id="resolveSuccess">
+            <option value="true">success true</option>
+            <option value="false">success false</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <button id="resolveBtn">Найти</button>
+        <button id="logBtn" class="ghost">Записать resolve-log</button>
+      </div>
+      <div id="resolvedBox" class="result hidden"></div>
+    </section>
+
+    <section class="card camera-card">
+      <h2>4. Камера и визуальная метка</h2>
+      <p class="muted">В этом режиме браузер открывает камеру и показывает найденную метку поверх изображения. Коснись конкретной точки на видео, чтобы сохранить экранную позицию метки. Это все еще web-overlay, не настоящий ARCore-якорь.</p>
+      <div class="row">
+        <button id="cameraBtn">Открыть камеру</button>
+        <button id="cameraPlaceBtn" class="ghost">Режим размещения</button>
+        <button id="cameraResolveBtn" class="ghost">Найти код и показать</button>
+        <button id="cameraLogBtn" class="ghost">Метка найдена</button>
+        <button id="cameraStopBtn" class="ghost">Закрыть камеру</button>
+      </div>
+      <div id="distanceBox" class="distance hidden"></div>
+      <div class="camera-stage" id="cameraStage">
+        <video id="cameraVideo" playsinline autoplay muted></video>
+        <div id="cameraPlaceholder" class="camera-placeholder">Камера выключена</div>
+        <div id="tapHint" class="tap-hint hidden">Коснись места для метки</div>
+        <div id="arOverlay" class="ar-overlay hidden">
+          <div id="arMarker" class="ar-marker red-dot"></div>
+          <div class="ar-label">
+            <strong id="arTitle">Метка</strong>
+            <span id="arDescription">Описание</span>
+            <span id="arCode">Код</span>
+          </div>
+        </div>
+        <div class="reticle"></div>
+      </div>
+      <div id="cameraBox" class="result hidden"></div>
+    </section>
+
+    <section class="card">
+      <h2>5. Мои метки</h2>
+      <button id="listBtn">Показать список</button>
+      <div id="listBox" class="result hidden"></div>
+    </section>
+  <section class="card small-note">
+  <a href="/privacy.html">Политика конфиденциальности</a> · <a href="/terms.html">Условия использования</a>
+</section>
+</main>
+
+  <script src="/app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>

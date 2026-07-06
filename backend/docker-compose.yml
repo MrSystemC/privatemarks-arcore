@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: privatemarks-postgres
+    environment:
+      POSTGRES_USER: privatemarks
+      POSTGRES_PASSWORD: privatemarks
+      POSTGRES_DB: privatemarks
+    ports:
+      - "5432:5432"
+    volumes:
+      - privatemarks_pg:/var/lib/postgresql/data
+volumes:
+  privatemarks_pg:
